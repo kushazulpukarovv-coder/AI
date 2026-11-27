@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Марс — AI жардамчы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M16 3.5c6.9 0 12.5 5.6 12.5 12.5S22.9 28.5 16 28.5 3.5 22.9 3.5 16 9.1 3.5 16 3.5Z"/><path d="M10 16.5c1.8 3.2 10.2 3.2 12 0M12.5 12h.01M19.5 12h.01" class="mark-detail"/></svg>
+        </div>
+        <span>Марс</span>
+      </div>
+
+      <button class="new-chat" id="newChat" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Жаңы чат
+      </button>
+
+      <nav class="chat-history" aria-label="Чаттар">
+        <p class="history-label">Учурдагы чат</p>
+        <button class="history-item active" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z"/></svg>
+          <span id="chatTitle">Жаңы сүйлөшүү</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="language-button" id="languageButton" type="button" aria-label="Тилди которуу">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.2 2.5 3.3 5.5 3.3 9S14.2 18.5 12 21c-2.2-2.5-3.3-5.5-3.3-9S9.8 5.5 12 3Z"/></svg>
+          <span id="languageLabel">Кыргызча</span>
+          <span class="language-arrow">⌄</span>
+        </button>
+      </div>
+    </aside>
+
+    <section class="chat-panel">
+      <header class="chat-header">
+        <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Меню">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div>
+          <h1>Марс AI</h1>
+          <p><span class="status-dot"></span> Жүйө онлайн</p>
+        </div>
+        <button class="voice-toggle" id="voiceToggle" type="button" aria-label="Үн менен жооп берүү">
+          <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg>
+        </button>
+      </header>
+
+      <div class="messages" id="messages" aria-live="polite">
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon">
+            <svg viewBox="0 0 32 32"><path d="M16 3.5c6.9 0 12.5 5.6 12.5 12.5S22.9 28.5 16 28.5 3.5 22.9 3.5 16 9.1 3.5 16 3.5Z"/><path d="M10 16.5c1.8 3.2 10.2 3.2 12 0M12.5 12h.01M19.5 12h.01"/></svg>
+          </div>
+          <h2 id="welcomeTitle">Салам! Мен Марс мен.</h2>
+          <p id="welcomeText">Кыргызча же орусча жазып, суроо берсең болот.</p>
+          <div class="suggestions" id="suggestions">
+            <button type="button" data-prompt="Кыскача өзүң жөнүндө айтчы">Өзүң жөнүндө айтып бер</button>
+            <button type="button" data-prompt="Бүгүн эмне сурасам болот?">Суроонун мисалдары</button>
+            <button type="button" data-prompt="Кыргызча сүйлөшүп үйрөнөм">Жөнөкөй сүйлөшүү</button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="composer-area">
+        <div class="attachment-list" id="attachmentList" hidden></div>
+        <div class="composer">
+          <button class="attach-button" id="attachButton" type="button" aria-label="Сүрөт же файл кошуу">
+            <svg viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+          </button>
+          <input id="fileInput" type="file" multiple accept="image/*,.pdf,.doc,.docx,.txt,.xls,.xlsx,.ppt,.pptx,.zip" hidden>
+          <textarea id="messageInput" rows="1" placeholder="Марстан сураңыз..." aria-label="Билдирүү"></textarea>
+          <button class="mic-button" id="micButton" type="button" aria-label="Үн менен жазуу">
+            <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg>
+          </button>
+          <button class="send-button" id="sendButton" type="button" aria-label="Жөнөтүү">
+            <svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></svg>
+          </button>
+        </div>
+        <p class="disclaimer">Марс жаңы эле үйрөнүп жатат — маанилүү маалыматты текшерип алыңыз.</p>
+      </footer>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
